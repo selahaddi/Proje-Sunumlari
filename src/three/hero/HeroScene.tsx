@@ -161,7 +161,6 @@ function Studio({ dark, shadows }: { dark: boolean; shadows: boolean }) {
   const colors = sceneColors[dark ? 'dark' : 'light'];
   return (
     <>
-      <color attach="background" args={[colors.background]} />
       <directionalLight
         position={[4, 8, 5]}
         color={colors.key}
@@ -200,7 +199,7 @@ export default function HeroScene({ stage, mode, dark, visible }: { stage: HeroS
       dpr={[1, dprCap]}
       shadows={mode === 'mobile' ? false : 'percentage'}
       camera={{ fov: FOV, near: 1, far: 80 }}
-      gl={{ antialias: true, powerPreference: 'high-performance' }}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {
         gl.toneMapping = NeutralToneMapping;
         gl.transmissionResolutionScale = 0.5;

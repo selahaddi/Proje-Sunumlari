@@ -1,5 +1,13 @@
 import type { L10n } from './types';
 
+export const layersCopy = {
+  title: { tr: 'Bir ürünün *dört katmanı*', en: 'The *four layers* of a product' },
+  body: {
+    tr: 'Geliştirdiğim ürünler arayüzden veriye kadar aynı düzeni izler. Kaydırdıkça küp katmanlarına ayrılır.',
+    en: 'The products I build follow the same structure, from interface to data. Scroll to take the cube apart.',
+  },
+} satisfies Record<string, L10n>;
+
 /** Üstten alta küpün dört katmanı. */
 export const heroLayers: readonly { title: L10n; body: L10n; stack: L10n }[] = [
   {

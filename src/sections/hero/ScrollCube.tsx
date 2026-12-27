@@ -8,7 +8,7 @@ import { useLang } from '../../i18n/LangProvider';
 import { createStage } from '../../three/hero/stage';
 import { useSceneSlot } from '../../three/shared/useSceneSlot';
 import { activeLayerAt, introOpacityAt, labelOpacityAt } from '../../three/hero/timeline';
-import { Intro } from './Intro';
+import { CubeIntro } from './CubeIntro';
 
 const HeroScene = lazy(() => import('../../three/hero/HeroScene'));
 
@@ -19,7 +19,7 @@ function fade(element: HTMLElement | SVGElement | null, opacity: number) {
   element.toggleAttribute('inert', opacity < 0.05);
 }
 
-export function ScrollHero({ desktop, onFail }: { desktop: boolean; onFail: () => void }) {
+export function ScrollCube({ desktop, onFail }: { desktop: boolean; onFail: () => void }) {
   const { t } = useLang();
   const { dark } = useTheme();
   const section = useRef<HTMLElement>(null);
@@ -56,7 +56,7 @@ export function ScrollHero({ desktop, onFail }: { desktop: boolean; onFail: () =
   );
 
   return (
-    <section ref={section} id="hero" className={`-mt-16 ${desktop ? 'h-[400svh]' : 'h-[320svh]'}`}>
+    <section ref={section} id="layers" aria-labelledby="layers-title" className={desktop ? 'h-[360svh]' : 'h-[300svh]'}>
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="absolute inset-0">
           <SceneBoundary onFail={onFail}>
@@ -79,7 +79,7 @@ export function ScrollHero({ desktop, onFail }: { desktop: boolean; onFail: () =
         )}
         <div className="relative mx-auto h-full max-w-7xl px-4 md:px-8">
           <div ref={intro} className="absolute inset-x-4 top-24 md:inset-x-8 lg:bottom-0 lg:right-auto lg:top-16 lg:flex lg:items-center">
-            <Intro />
+            <CubeIntro />
           </div>
           <ol
             ref={labels}
@@ -96,11 +96,11 @@ export function ScrollHero({ desktop, onFail }: { desktop: boolean; onFail: () =
                     : `absolute inset-x-0 top-0 transition-opacity duration-300 ${i === Math.max(active, 0) ? 'opacity-100' : 'opacity-0'}`
                 }
               >
-                <h2
+                <h3
                   className={`text-2xl font-semibold transition-colors duration-300 ${!desktop || i === active ? 'text-ink' : 'text-ink-soft lg:text-xl'}`}
                 >
                   {t(layer.title)}
-                </h2>
+                </h3>
                 <div
                   className={`grid transition-[grid-template-rows,opacity] duration-300 ${!desktop || i === active ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
                 >

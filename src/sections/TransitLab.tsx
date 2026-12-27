@@ -128,11 +128,11 @@ export function TransitLab() {
 
   const number = (v: number, digits: number) =>
     new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
-  const button = 'rounded-md border border-line bg-panel px-4 py-2 font-medium hover:border-petrol';
+  const button = 'btn btn-soft px-5 py-2.5 text-sm';
 
   return (
     <div ref={root}>
-      <div role="img" aria-label={t(copy.scene)} className="overflow-hidden rounded-xl bg-[#081114]">
+      <div role="img" aria-label={t(copy.scene)} className="overflow-hidden rounded-2xl bg-[#081114]">
         <SceneStage
           className="h-56 sm:h-72 lg:h-80"
           fallback={<p className="grid h-full place-items-center p-8 text-center text-[#a9c0c8]">{t(copy.scene)}</p>}
@@ -169,11 +169,11 @@ export function TransitLab() {
           />
         </label>
       </div>
-      <p className="mt-3 text-sm font-medium text-brass">{t(copy.note)}</p>
+      <p className="mt-3 text-sm font-medium text-ink-soft">{t(copy.note)}</p>
 
       <div className="mt-8 grid gap-10 md:grid-cols-2">
         <figure className="min-w-0">
-          <figcaption className="mb-2 font-display text-lg font-semibold">{t(research.chartTitle)}</figcaption>
+          <figcaption className="mb-2 text-lg font-semibold">{t(research.chartTitle)}</figcaption>
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={t(research.chartTitle)}>
             {[1, 0.99, 0.98, 0.97].map((f) => (
               <Tick key={f} y={fluxY(f)} label={number(f, 2)} />
@@ -184,11 +184,11 @@ export function TransitLab() {
               {t(copy.expected)}
             </text>
             <path ref={trace} fill="none" className="stroke-petrol" strokeWidth={2} strokeLinejoin="round" />
-            <circle ref={head} r={4.5} className="fill-petrol stroke-bench" strokeWidth={2} />
+            <circle ref={head} r={4.5} className="fill-petrol stroke-panel" strokeWidth={2} />
           </svg>
         </figure>
         <figure className="min-w-0">
-          <figcaption className="mb-2 font-display text-lg font-semibold">{t(copy.ocTitle)}</figcaption>
+          <figcaption className="mb-2 text-lg font-semibold">{t(copy.ocTitle)}</figcaption>
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={t(copy.ocTitle)}>
             {[DELAY, 0, -DELAY].map((v) => (
               <Tick key={v} y={ocY(v)} label={`${v > 0 ? '+' : ''}${number(v, 1)}`} />
@@ -201,7 +201,7 @@ export function TransitLab() {
             <Axis x={t(copy.ocX)} y={t(copy.ocY)} />
             <path d={modelCurve} fill="none" className="stroke-ink-soft" strokeWidth={1} opacity={0.6} />
             {transits.map(({ oc }, n) => (
-              <circle key={n} ref={(c) => void (points.current[n] = c)} cx={epochX(n)} cy={ocY(oc)} r={4.5} className="fill-petrol stroke-bench" strokeWidth={2}>
+              <circle key={n} ref={(c) => void (points.current[n] = c)} cx={epochX(n)} cy={ocY(oc)} r={4.5} className="fill-petrol stroke-panel" strokeWidth={2}>
                 <title>{`${n + 1}: ${number(oc, 2)}`}</title>
               </circle>
             ))}

@@ -28,7 +28,7 @@ export const contact = {
 } as const;
 
 export const contactCopy = {
-  title: { tr: 'Birlikte çalışan bir ürün inşa edelim.', en: "Let's build something useful." },
+  title: { tr: 'Birlikte *çalışan* bir ürün inşa edelim.', en: "Let's build something *useful.*" },
   body: {
     tr: 'Yapay zekâ otomasyon projeleri, web/masaüstü ürün geliştirme, Tezgahta pilot atölye denemeleri ve iş birlikleri için ulaşabilirsiniz.',
     en: 'Available for AI automation projects, web/desktop product builds, Tezgahta workshop pilots, and technical collaborations.',
@@ -56,7 +56,7 @@ export const coreStack: readonly string[] = [
 ];
 
 export const about = {
-  title: { tr: 'Analiz, Mühendislik ve Ürün Disiplini', en: 'Analysis, Engineering & Product Craft' },
+  title: { tr: 'Analiz, Mühendislik ve *Ürün Disiplini*', en: 'Analysis, Engineering & *Product Craft*' },
   paragraphs: [
     {
       tr: 'Astronomi ve Uzay Bilimleri geçmişimden gelen yüksek hassasiyetli veri analizi disiplinini yazılım ve yapay zekâ ürünü geliştirmeye taşıyorum. React, TypeScript, Next.js, Python ve Rust/WASM ile fikirden canlıya çıkan web ve masaüstü uygulamalar geliştiriyor; büyük dil modellerini deterministik doğrulama kurallarıyla güvenilir hâle getiriyorum.',
@@ -93,14 +93,16 @@ export const services: readonly { title: L10n; body: L10n }[] = [
   },
 ];
 
-export const certificates: readonly { title: L10n; detail: L10n }[] = [
-  { title: same('Microsoft Certified Software Developer'), detail: same('C# · SQL · ASP.NET · 2021') },
+export const certificates: readonly { icon: string; title: L10n; detail: L10n }[] = [
+  { icon: '🏆', title: same('Microsoft Certified Software Developer'), detail: same('C# · SQL · ASP.NET · 2021') },
   {
+    icon: '🧠',
     title: same('Machine Learning Workshop'),
     detail: { tr: 'BTK Akademi — 48 saat — 2023', en: 'BTK Akademi — 48 hours — 2023' },
   },
-  { title: same('Python Programming Certificate'), detail: same('MEB Vektörel Group — 2021') },
+  { icon: '🐍', title: same('Python Programming Certificate'), detail: same('MEB Vektörel Group — 2021') },
   {
+    icon: '📜',
     title: { tr: '.NET Yazılım Uzmanlığı', en: '.NET Software Expertise' },
     detail: { tr: 'THK University — 200 saat — 2021', en: 'THK University — 200 hours — 2021' },
   },
@@ -112,7 +114,7 @@ export const languages: readonly L10n[] = [
 ];
 
 export const research = {
-  title: { tr: 'Yeni dünyalar keşfediyorum', en: 'Hunting worlds' },
+  title: { tr: 'Yeni *dünyalar* keşfediyorum', en: 'Hunting *worlds*' },
   body: {
     tr: "TÜBİTAK tarafından desteklenen araştırmamda NASA'nın TESS uydusundan elde edilen verileri işleyerek 33 aday ötegezegenin yörünge dinamiklerini inceledim. Python ile MCMC (Markov Chain Monte Carlo) optimizasyonu ve istatistiksel frekans analizleri uygulayarak geçiş zamanı sapmalarını (O-C) modelledim. Bu çalışma, büyük veri işleme ve matematiksel doğrulama yaklaşımımın temelini oluşturuyor.",
     en: 'In my TÜBİTAK-supported research, I processed NASA TESS satellite observations to investigate the orbital dynamics of 33 exoplanet candidates. Using Python MCMC (Markov Chain Monte Carlo) optimization and statistical frequency analysis, I modeled transit timing variations (O-C). That rigor underpins how I approach data systems and software verification today.',

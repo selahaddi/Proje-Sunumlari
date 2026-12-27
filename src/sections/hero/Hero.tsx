@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useDesktop, useMediaQuery, useReducedMotion } from '../../hooks/useMediaQuery';
 import { hasWebGL } from '../../three/shared/webgl';
-import { HeroFacts } from './HeroFacts';
-import { ScrollHero } from './ScrollHero';
-import { StaticHero } from './StaticHero';
+import { Opening, TechBand } from './Opening';
+import { ScrollCube } from './ScrollCube';
+import { StaticCube } from './StaticCube';
 
 export function Hero() {
   const reduced = useReducedMotion();
@@ -15,12 +15,13 @@ export function Hero() {
 
   return (
     <>
+      <Opening />
+      <TechBand />
       {reduced || !webgl || !tallEnough ? (
-        <StaticHero webgl={webgl} onFail={onFail} />
+        <StaticCube webgl={webgl} onFail={onFail} />
       ) : (
-        <ScrollHero key={String(desktop)} desktop={desktop} onFail={onFail} />
+        <ScrollCube key={String(desktop)} desktop={desktop} onFail={onFail} />
       )}
-      <HeroFacts />
     </>
   );
 }

@@ -1,5 +1,4 @@
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/geist';
+import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/geist-mono';
 import './styles/index.css';
 import { StrictMode } from 'react';

@@ -2,8 +2,8 @@ import { useEffect, useMemo } from 'react';
 import { MeshPhysicalMaterial, MeshStandardMaterial } from 'three';
 
 export const sceneColors = {
-  light: { background: '#e6ecee', key: '#ffffff', rim: '#4f9dbb', wall: '#b9b9b4' },
-  dark: { background: '#0b1518', key: '#eaf4f7', rim: '#57b6d6', wall: '#585b5a' },
+  light: { key: '#ffffff', rim: '#4f9dbb', wall: '#bdb8b1' },
+  dark: { key: '#f7f1ea', rim: '#57b6d6', wall: '#5d5855' },
 } as const;
 
 /** Gerçek kırılma (transmission) yalnızca masaüstünde ve tek katmanda: sahneyi ikinci kez çizdirir. */
@@ -37,8 +37,8 @@ export function useMaterials(dark: boolean, refractive: boolean) {
         roughness: 0.22,
         clearcoat: 0.6,
       }),
-      ceramic: new MeshStandardMaterial({ color: dark ? '#c9d3d5' : '#f2f3f0', roughness: 0.85 }),
-      ceramicDeep: new MeshStandardMaterial({ color: dark ? '#7f9197' : '#c5ced0', roughness: 0.9 }),
+      ceramic: new MeshStandardMaterial({ color: dark ? '#d6d0ca' : '#f6f3ee', roughness: 0.85 }),
+      ceramicDeep: new MeshStandardMaterial({ color: dark ? '#938b86' : '#d3ccc5', roughness: 0.9 }),
       metal: new MeshPhysicalMaterial({
         color: dark ? '#8d9a9f' : '#a9b4b8',
         metalness: 1,

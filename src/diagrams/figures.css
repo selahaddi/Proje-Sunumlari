@@ -1,41 +1,41 @@
-/* anatomy kitinin gri tonları yerine sitenin Optik Tezgâh paleti. */
+/* anatomy kitinin gri tonları yerine sitenin sıcak paleti. */
 .iso.iso-site {
   --anatomy-card: var(--panel);
   --anatomy-paper: var(--panel);
   --anatomy-face: #ffffff;
-  --anatomy-top: #fbfdfd;
-  --anatomy-shade-0: #cbd6d9;
-  --anatomy-shade-1: #d7e0e3;
-  --anatomy-shade-2: #e2e9eb;
-  --anatomy-shade-3: #ecf1f2;
+  --anatomy-top: #fffefc;
+  --anatomy-shade-0: #dcd6d0;
+  --anatomy-shade-1: #e5e0da;
+  --anatomy-shade-2: #eeeae5;
+  --anatomy-shade-3: #f5f2ee;
   --anatomy-lit-top: #cfe8f1;
   --anatomy-lit-shade: #9ccbdc;
-  --anatomy-hi: #1f3b44;
-  --anatomy-mid: #60777f;
-  --anatomy-lo: #94a6ac;
-  --anatomy-faint: #c3cfd3;
+  --anatomy-hi: #2f2a29;
+  --anatomy-mid: #6f6663;
+  --anatomy-lo: #a59c97;
+  --anatomy-faint: #d5cfcb;
   --anatomy-lit: var(--petrol);
-  --anatomy-halo: #4a6670;
+  --anatomy-halo: #8a7f78;
   --anatomy-halo-opacity: 0.3;
-  --anatomy-dot: #1f3b44;
+  --anatomy-dot: #2f2a29;
   --anatomy-weight: 0.8px;
   --anatomy-mono: var(--font-mono);
 }
 
 .dark .iso.iso-site {
-  --anatomy-face: #1d3239;
-  --anatomy-top: #1e3037;
-  --anatomy-shade-0: #0d181b;
-  --anatomy-shade-1: #111f23;
-  --anatomy-shade-2: #15262b;
-  --anatomy-shade-3: #192c32;
+  --anatomy-face: #2b2725;
+  --anatomy-top: #302b29;
+  --anatomy-shade-0: #141211;
+  --anatomy-shade-1: #191615;
+  --anatomy-shade-2: #1f1c1a;
+  --anatomy-shade-3: #252220;
   --anatomy-lit-top: #1f6079;
   --anatomy-lit-shade: #164a5e;
-  --anatomy-hi: #cfe0e5;
-  --anatomy-mid: #7b939b;
-  --anatomy-lo: #4a6169;
-  --anatomy-faint: #2b4047;
-  --anatomy-halo: #04090b;
+  --anatomy-hi: #e8e1da;
+  --anatomy-mid: #9a918b;
+  --anatomy-lo: #635b57;
+  --anatomy-faint: #403a37;
+  --anatomy-halo: #080606;
   --anatomy-halo-opacity: 0.85;
-  --anatomy-dot: #d9e7eb;
+  --anatomy-dot: #f0ebe5;
 }

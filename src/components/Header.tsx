@@ -4,7 +4,7 @@ import { useTheme } from '../hooks/useTheme';
 import { useLang } from '../i18n/LangProvider';
 import { navItems, ui } from '../i18n/ui';
 
-const control = 'rounded-md border border-line px-3 py-2 text-sm font-medium hover:border-petrol';
+const control = 'btn btn-soft h-10 min-w-10 px-3 text-xs';
 
 export function Header() {
   const { lang, t, toggle: toggleLang } = useLang();
@@ -24,21 +24,24 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bench">
-      <nav aria-label={t(ui.mainNav)} className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 px-4 py-3 md:px-8">
-        <a href="#hero" className="mr-auto font-display text-lg font-semibold tracking-tight">
-          Selahaddin Serttaş
+    <header className="fixed inset-x-0 top-3 z-40 mx-auto w-[96%] max-w-7xl md:top-6">
+      <nav
+        aria-label={t(ui.mainNav)}
+        className={`glass flex flex-wrap items-center gap-x-4 rounded-[2rem] px-4 py-2.5 md:px-6 ${open ? 'max-xl:bg-none max-xl:bg-panel' : ''}`}
+      >
+        <a href="#hero" className="mr-auto whitespace-nowrap font-bold tracking-tighter text-petrol sm:text-lg">
+          SELAHADDİN SERTTAŞ
         </a>
         <ul
           id="main-menu"
-          className={`${open ? 'flex' : 'hidden'} order-last w-full flex-col pt-3 xl:order-none xl:flex xl:w-auto xl:flex-row xl:gap-5 xl:pt-0`}
+          className={`${open ? 'flex' : 'hidden'} order-last w-full flex-col pt-3 xl:order-none xl:mr-auto xl:flex xl:w-auto xl:flex-row xl:gap-5 xl:pt-0`}
         >
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block py-2.5 text-ink-soft hover:text-petrol xl:py-0 xl:text-sm"
+                className="block whitespace-nowrap py-2.5 font-medium text-ink-soft transition-colors hover:text-petrol xl:py-0 xl:text-sm"
                 {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
               >
                 {link.label}
@@ -53,6 +56,9 @@ export function Header() {
           <button type="button" onClick={toggleLang} className={control} aria-label={t(ui.switchLang)}>
             {lang === 'tr' ? 'EN' : 'TR'}
           </button>
+          <a href="#contact" className="btn btn-solid h-10 px-5 text-sm max-md:hidden">
+            {t(ui.getInTouch)}
+          </a>
           <button
             type="button"
             onClick={() => setOpen(!open)}

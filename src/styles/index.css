@@ -2,29 +2,53 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Optik Tezgâh: soğuk cam zemin, petrol vurgu, çok az pirinç. */
+/* İlk sitenin paleti: sıcak krem / sıcak siyah zemin, petrol vurgu, süzülen ışıklar. */
 :root {
   color-scheme: light;
-  --bench: #e6ecee;
-  --panel: #f3f6f7;
-  --ink: #10242b;
-  --ink-soft: #465a61;
-  --line: #c3cfd3;
+  --bench: #fdfbf7;
+  --panel: #ffffff;
+  --ink: #2f2a29;
+  --ink-soft: #524b49;
+  --line: #e3dfe0;
   --petrol: #1c6e8c;
   --on-petrol: #ffffff;
-  --brass: #7d6335;
+  --navy: #274156;
+  --mist: #d0ccd0;
+  --card-border: rgb(28 110 140 / 0.08);
+  --card-shadow: 0 20px 40px rgb(0 0 0 / 0.05), 0 1px 3px rgb(0 0 0 / 0.02);
+  --card-shadow-lifted: 0 32px 64px rgb(0 0 0 / 0.08);
+  --soft-top: #ffffff;
+  --soft-bottom: #f0ede9;
+  --soft-border: rgb(28 110 140 / 0.12);
+  --soft-shadow: 0 8px 16px rgb(0 0 0 / 0.05), inset 0 -1px 2px rgb(0 0 0 / 0.05);
+  --glass-from: rgb(255 255 255 / 0.68);
+  --glass-to: rgb(255 255 255 / 0.42);
+  --glass-border: rgb(255 255 255 / 0.55);
+  --glass-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.12), inset 0 1px 1px rgb(255 255 255 / 0.6);
 }
 
 .dark {
   color-scheme: dark;
-  --bench: #0b1518;
-  --panel: #122024;
-  --ink: #e6eef0;
-  --ink-soft: #9db0b6;
-  --line: #28393f;
+  --bench: #141211;
+  --panel: #1b1918;
+  --ink: #f5f2ed;
+  --ink-soft: #d0cac6;
+  --line: #3f3a38;
   --petrol: #57b6d6;
   --on-petrol: #06212b;
-  --brass: #cdaf78;
+  --navy: #3e607c;
+  --mist: #4b4543;
+  --card-border: rgb(255 255 255 / 0.09);
+  --card-shadow: 0 20px 40px rgb(0 0 0 / 0.24), 0 1px 3px rgb(0 0 0 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --card-shadow-lifted: 0 32px 64px rgb(0 0 0 / 0.36);
+  --soft-top: #2a2624;
+  --soft-bottom: #1f1c1a;
+  --soft-border: rgb(255 255 255 / 0.12);
+  --soft-shadow: 0 8px 16px rgb(0 0 0 / 0.22);
+  --glass-from: rgb(20 28 30 / 0.72);
+  --glass-to: rgb(16 20 22 / 0.55);
+  --glass-border: rgb(255 255 255 / 0.11);
+  --glass-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.45);
 }
 
 @theme inline {
@@ -35,15 +59,15 @@
   --color-line: var(--line);
   --color-petrol: var(--petrol);
   --color-on-petrol: var(--on-petrol);
-  --color-brass: var(--brass);
-  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, sans-serif;
-  --font-sans: 'Geist Variable', ui-sans-serif, sans-serif;
+  --color-navy: var(--navy);
+  --color-mist: var(--mist);
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 }
 
 @layer base {
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 7rem;
   }
   body {
     @apply bg-bench text-ink font-sans antialiased;
@@ -51,10 +75,190 @@
   h1,
   h2,
   h3 {
-    @apply font-display text-balance;
+    @apply text-balance;
   }
   :focus-visible {
-    outline: 2px solid var(--petrol);
+    outline: 3px solid var(--petrol);
     outline-offset: 3px;
+  }
+}
+
+@utility card {
+  background: var(--panel);
+  border: 1px solid var(--card-border);
+  border-radius: 1.5rem;
+  box-shadow: var(--card-shadow);
+  @media (width >= 48rem) {
+    border-radius: 2rem;
+  }
+}
+
+@utility card-lift {
+  transition:
+    transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--card-shadow-lifted);
+    }
+  }
+}
+
+@utility glass {
+  background: linear-gradient(135deg, var(--glass-from), var(--glass-to));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* Hacimli düğmeler: petrol birincil, krem ikincil. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.25s ease;
+  &:hover {
+    transform: translateY(-1px);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@utility btn-solid {
+  background: linear-gradient(180deg, #1c6e8c, #15566e);
+  color: #ffffff;
+  box-shadow:
+    0 10px 20px rgb(28 110 140 / 0.22),
+    inset 0 1px 2px rgb(255 255 255 / 0.28),
+    inset 0 -2px 4px rgb(0 0 0 / 0.18);
+}
+
+@utility btn-soft {
+  background: linear-gradient(180deg, var(--soft-top), var(--soft-bottom));
+  border: 1px solid var(--soft-border);
+  box-shadow: var(--soft-shadow);
+  color: var(--ink);
+}
+
+/* Seçilebilir haplar: süzgeçler, ekran adımları, şema adımları. */
+@utility chip {
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink-soft);
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+  &:hover {
+    color: var(--petrol);
+    border-color: var(--petrol);
+  }
+  &[aria-pressed='true'] {
+    background: var(--petrol);
+    border-color: var(--petrol);
+    color: var(--on-petrol);
+  }
+}
+
+@utility badge {
+  display: inline-block;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--petrol) 35%, transparent);
+  padding: 0.25rem 0.8rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--petrol);
+}
+
+/* Arka plan ışıkları. `filter: blur` yerine geçişli dolgu: aynı görüntü, çok daha ucuz çizim. */
+.glow {
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.34;
+  background: radial-gradient(
+    closest-side,
+    var(--glow),
+    color-mix(in srgb, var(--glow) 88%, transparent) 25%,
+    color-mix(in srgb, var(--glow) 50%, transparent) 52%,
+    color-mix(in srgb, var(--glow) 14%, transparent) 78%,
+    transparent
+  );
+}
+.glow-navy {
+  --glow: var(--navy);
+  --size: clamp(480px, 72vw, 1040px);
+  width: var(--size);
+  height: var(--size);
+  top: calc(-10vh - var(--size) * 0.23);
+  right: calc(-5vw - var(--size) * 0.23);
+  animation: drift 16s infinite alternate ease-in-out;
+}
+.glow-petrol {
+  --glow: var(--petrol);
+  --size: clamp(440px, 66vw, 960px);
+  width: var(--size);
+  height: var(--size);
+  bottom: calc(-10vh - var(--size) * 0.25);
+  left: calc(-5vw - var(--size) * 0.25);
+  animation: drift 19s infinite alternate-reverse ease-in-out;
+}
+.glow-mist {
+  --glow: var(--mist);
+  width: clamp(300px, 56vw, 860px);
+  height: clamp(300px, 56vw, 860px);
+  top: 12%;
+  left: -6%;
+}
+@keyframes drift {
+  to {
+    transform: translate(45px, 45px) scale(1.08);
+  }
+}
+
+.marquee {
+  animation: marquee 42s linear infinite;
+}
+.marquee-band:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none;
+  }
+  .btn {
+    transition: none;
+  }
+}
+
+/* Bölümler görünürken yumuşakça belirir; desteklemeyen tarayıcıda doğrudan görünür. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 220px);
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 18px;
   }
 }

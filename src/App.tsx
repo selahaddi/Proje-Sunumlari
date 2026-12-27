@@ -1,3 +1,5 @@
+import { Backdrop } from './components/Backdrop';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { useLang } from './i18n/LangProvider';
@@ -17,10 +19,11 @@ export function App() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-petrol focus:px-4 focus:py-2 focus:text-on-petrol"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-petrol focus:px-4 focus:py-2 focus:text-on-petrol"
       >
         {t(ui.skip)}
       </a>
+      <Backdrop />
       <Header />
       <main id="main-content">
         <Hero />
@@ -33,7 +36,7 @@ export function App() {
           <Contact />
         </div>
       </main>
-      <footer className="mx-auto max-w-7xl px-4 py-8 text-sm text-ink-soft md:px-8">© 2026 Selahaddin Serttaş</footer>
+      <Footer />
     </>
   );
 }

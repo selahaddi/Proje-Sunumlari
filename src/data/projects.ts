@@ -87,7 +87,7 @@ export const projects: readonly Project[] = [
           'Fotoğraflar tarayıcıda 1920 piksele küçültülerek yükleniyor; filigran orijinal dosyaya işlenmeden, görüntüleme sırasında ekleniyor.',
           'Stüdyo paneli: etkinlik yönetimi, QR ile paylaşım, sepet ve sipariş takibi; 30 günü geçen etkinlikler için temizlik betiği.',
         ],
-        status: 'Misafir uygulaması ve stüdyo paneli Vercel\'de yayında, yapay zekâ servisleri Google Cloud Run üzerinde çalışacak şekilde kurulu. Misafir tarafı stüdyonun paylaştığı etkinlik bağlantısıyla açılıyor.',
+        status: 'Misafir uygulaması, stüdyo paneli ve yüz tanıma servisleri geliştirildi; yapay zekâ tarafı Google Cloud Run üzerinde çalışacak şekilde kurgulandı. Proje şu anda canlıda aktif değil.',
       },
       en: {
         problem: 'A single event produces hundreds of photos. Guests scroll through all of them to find their own, and studios track who wants which photo over chat messages.',
@@ -99,7 +99,7 @@ export const projects: readonly Project[] = [
           'Photos are downscaled to 1920 pixels in the browser before upload, and watermarks are applied at display time without touching the original file.',
           'Studio panel with event management, QR sharing, cart and order tracking, plus a cleanup script for events older than 30 days.',
         ],
-        status: 'The guest app and studio panel are live on Vercel, with the AI services set up to run on Google Cloud Run. The guest side opens through an event link shared by the studio.',
+        status: 'The guest app, studio panel, and face recognition services are built, with the AI side designed to run on Google Cloud Run. The project is not currently live.',
       },
     },
   },

@@ -71,9 +71,9 @@ export function AnatomyFigure({ figure, copy }: { figure: () => FigureDef; copy:
 
   const current = copy.steps[step]!;
   return (
-    <figure ref={root} className="iso iso-site rounded-xl border border-line bg-panel" aria-labelledby={`${id}-title`}>
+    <figure ref={root} className="iso iso-site card" aria-labelledby={`${id}-title`}>
       <div className="flex items-baseline justify-between gap-4 px-5 pt-4 md:px-7 md:pt-6">
-        <h4 id={`${id}-title`} className="font-display text-lg font-semibold">
+        <h4 id={`${id}-title`} className="text-lg font-semibold">
           {t(copy.title)}
         </h4>
         <p ref={readout} aria-hidden="true" className="shrink-0 font-mono text-sm tabular-nums text-petrol" />
@@ -99,7 +99,7 @@ export function AnatomyFigure({ figure, copy }: { figure: () => FigureDef; copy:
                 setTouring(false);
                 setStep(i);
               }}
-              className="rounded-md border border-line px-3 py-2 text-sm font-medium hover:border-petrol aria-pressed:border-petrol aria-pressed:bg-petrol aria-pressed:text-on-petrol"
+              className="chip px-3.5 py-2 text-sm"
             >
               {t(s.title)}
             </button>
