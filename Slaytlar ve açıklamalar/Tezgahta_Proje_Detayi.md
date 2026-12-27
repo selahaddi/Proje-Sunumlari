@@ -1,4 +1,4 @@
-# Tezgahta (eski adı: Marangoz): Yapay Zekâ Destekli Parametrik Mobilya CAD/CAM ve CNC Platformu
+# Tezgahta: Yapay Zekâ Destekli Parametrik Mobilya CAD/CAM ve CNC Platformu
 
 ## Proje Özeti
 Tezgahta; ölçü girişinden, doğal Türkçe komuttan ya da el çiziminden başlayarak 3B mobilya tasarımı yapan, kesim listesi (BOM), plaka yerleşimi (nesting), maliyet/teklif ve **4 endüstriyel CNC dosya biçimi** (`.nc`, `.dxf`, `.mpr`, `.cix`) üreten **web ve Windows masaüstü** tabanlı parametrik bir CAD/CAM platformudur.
