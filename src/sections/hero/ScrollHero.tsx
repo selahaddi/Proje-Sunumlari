@@ -4,9 +4,9 @@ import { Suspense, lazy, useRef, useState } from 'react';
 import { SceneBoundary } from '../../components/SceneBoundary';
 import { heroLayers } from '../../data/heroLayers';
 import { useTheme } from '../../hooks/useTheme';
-import { useVisible } from '../../hooks/useVisible';
 import { useLang } from '../../i18n/LangProvider';
 import { createStage } from '../../three/hero/stage';
+import { useSceneSlot } from '../../three/shared/useSceneSlot';
 import { activeLayerAt, introOpacityAt, labelOpacityAt } from '../../three/hero/timeline';
 import { Intro } from './Intro';
 
@@ -28,7 +28,7 @@ export function ScrollHero({ desktop, onFail }: { desktop: boolean; onFail: () =
   const lines = useRef<SVGSVGElement>(null);
   const [stage] = useState(createStage);
   const [active, setActive] = useState(-1);
-  const visible = useVisible(section);
+  const { near, active: drawing } = useSceneSlot(section);
 
   useGSAP(
     () => {
@@ -61,7 +61,7 @@ export function ScrollHero({ desktop, onFail }: { desktop: boolean; onFail: () =
         <div className="absolute inset-0">
           <SceneBoundary onFail={onFail}>
             <Suspense fallback={null}>
-              <HeroScene stage={stage} mode={desktop ? 'desktop' : 'mobile'} dark={dark} visible={visible} />
+              {near && <HeroScene stage={stage} mode={desktop ? 'desktop' : 'mobile'} dark={dark} visible={drawing} />}
             </Suspense>
           </SceneBoundary>
         </div>

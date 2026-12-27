@@ -1,18 +1,9 @@
 import { useState } from 'react';
 import { useDesktop, useMediaQuery, useReducedMotion } from '../../hooks/useMediaQuery';
+import { hasWebGL } from '../../three/shared/webgl';
 import { HeroFacts } from './HeroFacts';
 import { ScrollHero } from './ScrollHero';
 import { StaticHero } from './StaticHero';
-
-function hasWebGL() {
-  try {
-    const gl = document.createElement('canvas').getContext('webgl2');
-    gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    return Boolean(gl);
-  } catch {
-    return false;
-  }
-}
 
 export function Hero() {
   const reduced = useReducedMotion();

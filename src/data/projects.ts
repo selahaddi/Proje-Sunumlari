@@ -2,17 +2,16 @@ import type { Project } from './types';
 
 /**
  * Metinlerde yalnızca iki satır içi işaret kullanılır: `kod` ve **kalın** (bkz. components/RichText).
- * assetKey, public/project_slides klasörünün ve PDF dosyasının adıdır; yayındaki adresler buna bağlıdır.
+ * deck.assetKey, public/project_slides klasörünün ve PDF dosyasının adıdır; yayındaki adresler buna bağlıdır.
  */
 export const projects: readonly Project[] = [
   {
     id: 'tezgahta',
     name: 'Tezgahta',
-    assetKey: 'Tezgahta_Proje_Detayi',
     category: 'products',
     featured: true,
     liveUrl: 'https://marangoz-theta.vercel.app',
-    slideCount: 8,
+    deck: { assetKey: 'Tezgahta_Proje_Detayi', slideCount: 8 },
     badge: { tr: 'Beta · Canlı Demo', en: 'Beta · Live Demo' },
     title: {
       tr: 'Tezgahta: Yapay Zekâ Destekli Mobilya CAD/CAM ve CNC Platformu',
@@ -57,13 +56,107 @@ export const projects: readonly Project[] = [
     },
   },
   {
+    id: 'karede',
+    name: 'Karede',
+    category: 'ai',
+    featured: true,
+    badge: { tr: 'Yüz Tanıma SaaS', en: 'Face Recognition SaaS' },
+    title: {
+      tr: 'Karede: Etkinlik Fotoğraflarında Selfie ile Arama Platformu',
+      en: 'Karede: Selfie Search for Event Photos',
+    },
+    summary: {
+      tr: 'Düğün ve etkinlik fotoğrafçıları için yüz tanıma platformu. Misafir bir selfie yükler, sistem etkinliğin bütün fotoğrafları arasından onun bulunduğu kareleri getirir; stüdyo galeriyi, filigranı ve siparişleri tek panelden yönetir.',
+      en: 'A face recognition platform for wedding and event photographers. A guest uploads a selfie and gets back every frame they appear in, while the studio manages the gallery, watermarks, and orders from one panel.',
+    },
+    tags: [
+      { tr: 'Python & FastAPI', en: 'Python & FastAPI' },
+      { tr: 'InsightFace / ONNX', en: 'InsightFace / ONNX' },
+      { tr: 'pgvector & Supabase', en: 'pgvector & Supabase' },
+      { tr: 'DBSCAN Kümeleme', en: 'DBSCAN Clustering' },
+      { tr: 'Google Cloud Run', en: 'Google Cloud Run' },
+    ],
+    caseStudy: {
+      tr: {
+        problem: 'Bir etkinlikten yüzlerce fotoğraf çıkıyor; misafirler kendi karelerini tek tek arıyor, stüdyolar da kimin hangi fotoğrafı istediğini mesajlarla takip ediyor.',
+        solution: 'Arka plandaki işçi her yüzü InsightFace (`buffalo_s`) ile 512 boyutlu bir vektöre çevirip kişilere göre kümeliyor. Misafirin selfie\'si aynı uzaya taşınıyor ve FastAPI servisi eşleşmeleri `pgvector` üzerinde kosinüs benzerliğiyle buluyor.',
+        highlights: [
+          'Kademeli kümeleme: yeni yüzler önce mevcut kişilerin küme merkezleriyle karşılaştırılıyor, eşleşmeyenler `DBSCAN` ile yeni kişilere ayrılıyor; bütün etkinlik baştan işlenmiyor.',
+          'Üç arama biçimi: yalnızca ben, gruptan herhangi biri veya herkesin birlikte olduğu kareler.',
+          'Küçük, belirsiz ve bulanık yüzler kümelemeye girmeden eleniyor (en az 50 piksel, 0,70 tespit skoru).',
+          'Fotoğraflar tarayıcıda 1920 piksele küçültülerek yükleniyor; filigran orijinal dosyaya işlenmeden, görüntüleme sırasında ekleniyor.',
+          'Stüdyo paneli: etkinlik yönetimi, QR ile paylaşım, sepet ve sipariş takibi; 30 günü geçen etkinlikler için temizlik betiği.',
+        ],
+        status: 'Misafir uygulaması ve stüdyo paneli Vercel\'de yayında, yapay zekâ servisleri Google Cloud Run üzerinde çalışacak şekilde kurulu. Misafir tarafı stüdyonun paylaştığı etkinlik bağlantısıyla açılıyor.',
+      },
+      en: {
+        problem: 'A single event produces hundreds of photos. Guests scroll through all of them to find their own, and studios track who wants which photo over chat messages.',
+        solution: 'A background worker turns every face into a 512-dimensional vector with InsightFace (`buffalo_s`) and clusters them by person. The guest\'s selfie is mapped into the same space, and a FastAPI service finds matches by cosine similarity in `pgvector`.',
+        highlights: [
+          'Incremental clustering: new faces are compared with existing cluster centers first, and only the leftovers go through `DBSCAN`, so the whole event is never reprocessed.',
+          'Three search modes: just me, anyone in the group, or only frames with everyone together.',
+          'Small, uncertain, and blurry faces are filtered out before clustering (at least 50 pixels, 0.70 detection score).',
+          'Photos are downscaled to 1920 pixels in the browser before upload, and watermarks are applied at display time without touching the original file.',
+          'Studio panel with event management, QR sharing, cart and order tracking, plus a cleanup script for events older than 30 days.',
+        ],
+        status: 'The guest app and studio panel are live on Vercel, with the AI services set up to run on Google Cloud Run. The guest side opens through an event link shared by the studio.',
+      },
+    },
+  },
+  {
+    id: 'rag-python',
+    name: 'Rag Python',
+    category: 'ai',
+    featured: true,
+    deck: { assetKey: 'Rag_Python_Proje_Detayi', slideCount: 10 },
+    badge: { tr: 'AI Altyapısı', en: 'AI Infrastructure' },
+    title: {
+      tr: 'Rag Python: Kurumsal Doküman Arama ve RAG Asistan Altyapısı',
+      en: 'Rag Python: Enterprise Document Search & RAG Assistant Infrastructure',
+    },
+    summary: {
+      tr: 'İK, hukuk, teknik destek ve yönetim ekiplerinin özel PDF ve kılavuzlarını vektör veritabanına indeksleyerek n8n üzerindeki yapay zekâ ajanlarıyla kaynak dokümanlara dayalı, yapılandırılmış JSON yanıtlar üreten modüler RAG altyapısı.',
+      en: 'A modular RAG pipeline that indexes private corporate PDFs and manuals into vector databases so n8n-orchestrated AI agents can deliver source-grounded answers in structured JSON for HR, legal, support, and leadership teams.',
+    },
+    tags: [
+      { tr: 'Python', en: 'Python' },
+      { tr: 'Vektör Veritabanı', en: 'Vector Database' },
+      { tr: 'n8n Orkestrasyon', en: 'n8n Orchestration' },
+      { tr: 'Semantic Search', en: 'Semantic Search' },
+      { tr: 'Structured JSON', en: 'Structured JSON' },
+    ],
+    caseStudy: {
+      tr: {
+        problem: 'Kurum içi politika, sözleşme ve teknik kılavuzlar dağınık PDF\'lerde durduğu için ekipler aradığı bilgiye geç ulaşıyor; genel sohbet botları ise kurum verisini bilmediğinden uydurma yanıtlar verebiliyor.',
+        solution: 'Dokümanları akıllı parçalama (chunking) ile vektör veritabanına kaydeden Python hattı ile rol tabanlı n8n yapay zekâ ajanları birleştirildi. Ajanlar yalnızca eşleşen kaynak bağlamını kullanarak yanıt üretiyor.',
+        highlights: [
+          'Departmana göre uyarlanabilen akıllı metin parçalama ve sürekli veri yükleme hattı.',
+          'Kelime eşleşmesi yerine anlamsal (semantic) arama ile farklı ifadelerle sorulan soruları yakalama.',
+          'Rol tabanlı LLM istemleri ve entegrasyona hazır yapılandırılmış JSON çıktısı.',
+          'Kaynak doküman sınırına bağlı yanıt üretimiyle halüsinasyon riskini belirgin biçimde azaltma.',
+        ],
+        status: 'Farklı departman senaryolarında (İK, hukuk, teknik destek) tek altyapı üzerinden uyarlanabilir mimari.',
+      },
+      en: {
+        problem: 'Company policies, legal documents, and technical manuals live in scattered PDFs, slowing teams down—while generic chatbots lack private context and can fabricate answers.',
+        solution: 'Paired a Python ingestion and smart chunking pipeline into vector storage with role-based AI agents orchestrated in n8n, grounding responses strictly in retrieved document context.',
+        highlights: [
+          'Department-agnostic ingestion pipeline with semantic chunking.',
+          'Vector-based semantic search that handles paraphrased employee questions.',
+          'Role-specific LLM prompts returning structured JSON ready for downstream integrations.',
+          'Context-grounded retrieval designed to substantially curb hallucination risk.',
+        ],
+        status: 'Reusable architecture adaptable across HR, legal, technical support, and management knowledge bases.',
+      },
+    },
+  },
+  {
     id: 'autoraten',
     name: 'AutoRaten',
-    assetKey: 'CarGallery_Proje_Detayi',
     category: 'products',
     featured: true,
     liveUrl: 'https://cargalleryprofi.vercel.app',
-    slideCount: 8,
+    deck: { assetKey: 'CarGallery_Proje_Detayi', slideCount: 8 },
     badge: { tr: 'Güncellendi · Canlı', en: 'Updated · Live' },
     title: {
       tr: 'AutoRaten (CarGallery): 4 Dilli Lüks Dijital Otomobil Showroom\'u ve Finansman Platformu',
@@ -110,10 +203,9 @@ export const projects: readonly Project[] = [
   {
     id: 'davetiye',
     name: 'Davetiye',
-    assetKey: 'Davetiye_Proje_Detayi',
     category: 'products',
-    featured: true,
-    slideCount: 8,
+    featured: false,
+    deck: { assetKey: 'Davetiye_Proje_Detayi', slideCount: 8 },
     badge: { tr: 'SaaS Platformu', en: 'SaaS Platform' },
     title: {
       tr: 'Davetiye: Çok Kiracılı (Multi-Tenant) Dijital Düğün Davetiye Platformu',
@@ -153,60 +245,11 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    id: 'rag-python',
-    name: 'Rag Python',
-    assetKey: 'Rag_Python_Proje_Detayi',
-    category: 'ai',
-    featured: true,
-    slideCount: 10,
-    badge: { tr: 'AI Altyapısı', en: 'AI Infrastructure' },
-    title: {
-      tr: 'Rag Python: Kurumsal Doküman Arama ve RAG Asistan Altyapısı',
-      en: 'Rag Python: Enterprise Document Search & RAG Assistant Infrastructure',
-    },
-    summary: {
-      tr: 'İK, hukuk, teknik destek ve yönetim ekiplerinin özel PDF ve kılavuzlarını vektör veritabanına indeksleyerek n8n üzerindeki yapay zekâ ajanlarıyla kaynak dokümanlara dayalı, yapılandırılmış JSON yanıtlar üreten modüler RAG altyapısı.',
-      en: 'A modular RAG pipeline that indexes private corporate PDFs and manuals into vector databases so n8n-orchestrated AI agents can deliver source-grounded answers in structured JSON for HR, legal, support, and leadership teams.',
-    },
-    tags: [
-      { tr: 'Python', en: 'Python' },
-      { tr: 'Vektör Veritabanı', en: 'Vector Database' },
-      { tr: 'n8n Orkestrasyon', en: 'n8n Orchestration' },
-      { tr: 'Semantic Search', en: 'Semantic Search' },
-      { tr: 'Structured JSON', en: 'Structured JSON' },
-    ],
-    caseStudy: {
-      tr: {
-        problem: 'Kurum içi politika, sözleşme ve teknik kılavuzlar dağınık PDF\'lerde durduğu için ekipler aradığı bilgiye geç ulaşıyor; genel sohbet botları ise kurum verisini bilmediğinden uydurma yanıtlar verebiliyor.',
-        solution: 'Dokümanları akıllı parçalama (chunking) ile vektör veritabanına kaydeden Python hattı ile rol tabanlı n8n yapay zekâ ajanları birleştirildi. Ajanlar yalnızca eşleşen kaynak bağlamını kullanarak yanıt üretiyor.',
-        highlights: [
-          'Departmana göre uyarlanabilen akıllı metin parçalama ve sürekli veri yükleme hattı.',
-          'Kelime eşleşmesi yerine anlamsal (semantic) arama ile farklı ifadelerle sorulan soruları yakalama.',
-          'Rol tabanlı LLM istemleri ve entegrasyona hazır yapılandırılmış JSON çıktısı.',
-          'Kaynak doküman sınırına bağlı yanıt üretimiyle halüsinasyon riskini belirgin biçimde azaltma.',
-        ],
-        status: 'Farklı departman senaryolarında (İK, hukuk, teknik destek) tek altyapı üzerinden uyarlanabilir mimari.',
-      },
-      en: {
-        problem: 'Company policies, legal documents, and technical manuals live in scattered PDFs, slowing teams down—while generic chatbots lack private context and can fabricate answers.',
-        solution: 'Paired a Python ingestion and smart chunking pipeline into vector storage with role-based AI agents orchestrated in n8n, grounding responses strictly in retrieved document context.',
-        highlights: [
-          'Department-agnostic ingestion pipeline with semantic chunking.',
-          'Vector-based semantic search that handles paraphrased employee questions.',
-          'Role-specific LLM prompts returning structured JSON ready for downstream integrations.',
-          'Context-grounded retrieval designed to substantially curb hallucination risk.',
-        ],
-        status: 'Reusable architecture adaptable across HR, legal, technical support, and management knowledge bases.',
-      },
-    },
-  },
-  {
     id: 'flystory',
     name: 'FlyStory',
-    assetKey: 'FlyStory_Proje_Detayi',
     category: 'products',
     featured: false,
-    slideCount: 10,
+    deck: { assetKey: 'FlyStory_Proje_Detayi', slideCount: 10 },
     badge: { tr: 'Full-Stack Web', en: 'Full-Stack Web' },
     title: {
       tr: 'FlyStory: Havacılık Keşif ve Telemetri Platformu',
@@ -249,10 +292,9 @@ export const projects: readonly Project[] = [
   {
     id: 'ai-urun',
     name: 'AI Ürün',
-    assetKey: 'AiÜrün_Proje_Detayi',
     category: 'products',
     featured: false,
-    slideCount: 8,
+    deck: { assetKey: 'AiÜrün_Proje_Detayi', slideCount: 8 },
     badge: { tr: 'Full-Stack Web + AI', en: 'Full-Stack Web + AI' },
     title: {
       tr: 'AI Ürün: Yapay Zekâ Destekli Reklam Görseli Platformu',
@@ -297,10 +339,9 @@ export const projects: readonly Project[] = [
   {
     id: 'n8n-satis-danismani',
     name: 'n8n Satış Danışmanı',
-    assetKey: 'N8N_SatışDanışmanı_Proje_Detayi',
     category: 'ai',
     featured: false,
-    slideCount: 9,
+    deck: { assetKey: 'N8N_SatışDanışmanı_Proje_Detayi', slideCount: 9 },
     badge: { tr: 'B2B Otomasyon', en: 'B2B Automation' },
     title: {
       tr: 'n8n Satış Danışmanı: B2B Teklif Üretimi ve Takip Otomasyonu',
@@ -345,10 +386,9 @@ export const projects: readonly Project[] = [
   {
     id: 'n8n-muhasebe',
     name: 'n8n Muhasebe',
-    assetKey: 'N8N_Muhasebe_Proje_Detayi',
     category: 'ai',
     featured: false,
-    slideCount: 8,
+    deck: { assetKey: 'N8N_Muhasebe_Proje_Detayi', slideCount: 8 },
     badge: { tr: 'OCR Otomasyonu', en: 'OCR Automation' },
     title: {
       tr: 'n8n Muhasebe: Fatura ve Gider Aktarım Otomasyonu (OCR)',
@@ -391,10 +431,9 @@ export const projects: readonly Project[] = [
   {
     id: 'n8n-stok',
     name: 'n8n Stok',
-    assetKey: 'N8N_Stok_Proje_Detayi',
     category: 'ai',
     featured: false,
-    slideCount: 7,
+    deck: { assetKey: 'N8N_Stok_Proje_Detayi', slideCount: 7 },
     badge: { tr: 'Veri Otomasyonu', en: 'Data Automation' },
     title: {
       tr: 'n8n Stok: Perakende Stok Analiz ve Sipariş Öneri Otomasyonu',
@@ -439,10 +478,9 @@ export const projects: readonly Project[] = [
   {
     id: 'n8n-magaza',
     name: 'n8n Mağaza',
-    assetKey: 'N8N_Mağaza_Proje_Detayi',
     category: 'ai',
     featured: false,
-    slideCount: 9,
+    deck: { assetKey: 'N8N_Mağaza_Proje_Detayi', slideCount: 9 },
     badge: { tr: 'E-Ticaret Otomasyonu', en: 'E-Commerce Automation' },
     title: {
       tr: 'n8n Mağaza: Kişiselleştirilmiş E-Ticaret E-Posta Ajanı',
@@ -485,10 +523,9 @@ export const projects: readonly Project[] = [
   {
     id: 'n8n-borsa',
     name: 'n8n Borsa',
-    assetKey: 'N8N_Borsa_Proje_Detayi',
     category: 'ai',
     featured: false,
-    slideCount: 10,
+    deck: { assetKey: 'N8N_Borsa_Proje_Detayi', slideCount: 10 },
     badge: { tr: 'Finans Otomasyonu', en: 'Finance Automation' },
     title: {
       tr: 'n8n Borsa: AI Destekli Hisse Takip ve Analiz Platformu',
@@ -531,10 +568,9 @@ export const projects: readonly Project[] = [
   {
     id: 'ocr-tarayici',
     name: 'OCR Tarayıcı',
-    assetKey: 'ocr_tarayici_Proje_Detayi',
     category: 'tools',
     featured: false,
-    slideCount: 8,
+    deck: { assetKey: 'ocr_tarayici_Proje_Detayi', slideCount: 8 },
     badge: { tr: 'Masaüstü Araç', en: 'Desktop Tool' },
     title: { tr: 'OCR Tarayıcı: Yapay Zekâ Destekli Not Derleyici', en: 'OCR Scanner: AI-Assisted Note Compiler' },
     summary: {
@@ -576,10 +612,9 @@ export const projects: readonly Project[] = [
   {
     id: 'piper-tts',
     name: 'Piper TTS',
-    assetKey: 'TTS_Proje_Detayi',
     category: 'tools',
     featured: false,
-    slideCount: 9,
+    deck: { assetKey: 'TTS_Proje_Detayi', slideCount: 9 },
     badge: { tr: 'Çevrimdışı Araç', en: 'Offline Tool' },
     title: {
       tr: 'Piper TTS: Yerel ve Çevrimdışı Seslendirme Stüdyosu',
@@ -622,10 +657,9 @@ export const projects: readonly Project[] = [
   {
     id: '2kyap',
     name: '2kyap',
-    assetKey: '2kyap_Proje_Detayi',
     category: 'tools',
     featured: false,
-    slideCount: 9,
+    deck: { assetKey: '2kyap_Proje_Detayi', slideCount: 9 },
     badge: { tr: 'Masaüstü Araç', en: 'Desktop Tool' },
     title: {
       tr: '2kyap: AI Destekli Görüntü Büyütme ve Yüz İyileştirme',
@@ -670,10 +704,9 @@ export const projects: readonly Project[] = [
   {
     id: 'sablon-olusturma',
     name: 'Şablon Oluşturma',
-    assetKey: 'Şablon_Oluşturma_Proje_Detayi',
     category: 'tools',
     featured: false,
-    slideCount: 10,
+    deck: { assetKey: 'Şablon_Oluşturma_Proje_Detayi', slideCount: 10 },
     badge: { tr: 'Otomasyon Botu', en: 'Automation Bot' },
     title: {
       tr: 'Şablon Oluşturma: Duvar Kağıdı Mockup ve Yayın Botu',

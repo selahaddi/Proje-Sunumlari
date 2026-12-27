@@ -2,12 +2,14 @@ import { ExternalLink, Section, linkClass } from '../components/ui';
 import { paperUrl, research } from '../data/profile';
 import { useLang } from '../i18n/LangProvider';
 import { ui } from '../i18n/ui';
+import { TransitLab } from './TransitLab';
 
 export function Research() {
   const { t } = useLang();
   return (
     <Section id="research" title={t(research.title)}>
-      <div className="grid gap-12 lg:grid-cols-[3fr_2fr]">
+      <TransitLab />
+      <div className="mt-16 grid gap-12 lg:grid-cols-[3fr_2fr]">
         <p className="max-w-prose text-lg leading-relaxed">{t(research.body)}</p>
         <div>
           <h3 className="text-xl font-semibold">{t(research.paperTitle)}</h3>

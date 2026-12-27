@@ -36,7 +36,7 @@ export const contactCopy = {
 } satisfies Record<string, L10n>;
 
 export const stats: readonly { value: number; label: L10n }[] = [
-  { value: 15, label: { tr: 'Proje', en: 'Projects' } },
+  { value: 16, label: { tr: 'Proje', en: 'Projects' } },
   { value: 4, label: { tr: 'Sertifika', en: 'Certifications' } },
   { value: 1, label: { tr: 'Hakemli Yayın', en: 'Peer-Reviewed Paper' } },
 ];

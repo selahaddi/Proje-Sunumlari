@@ -10,14 +10,19 @@ export interface CaseStudy {
   readonly status: string;
 }
 
+export interface Deck {
+  readonly assetKey: string;
+  readonly slideCount: number;
+}
+
 export interface Project {
   readonly id: string;
   readonly name: string;
-  readonly assetKey: string;
   readonly category: ProjectCategory;
   readonly featured: boolean;
   readonly liveUrl?: string;
-  readonly slideCount: number;
+  /** Slaytlar ve PDF aynı adı paylaşır; sunumu olmayan projede yoktur. */
+  readonly deck?: Deck;
   readonly badge: L10n;
   readonly title: L10n;
   readonly summary: L10n;

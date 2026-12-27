@@ -21,6 +21,8 @@ export const ui = {
   liveDemo: { tr: 'Canlı Demo', en: 'Live Demo' },
   openPdf: { tr: 'PDF sunumunu aç', en: 'Open PDF deck' },
   slide: { tr: 'Slayt', en: 'Slide' },
+  prevSlide: { tr: 'Önceki slayt', en: 'Previous slide' },
+  nextSlide: { tr: 'Sonraki slayt', en: 'Next slide' },
   slides: { tr: 'Slayt', en: 'Slides' },
   certificates: { tr: 'Sertifikalar & Diller', en: 'Certifications & Languages' },
   readPaper: { tr: 'Yayını Oku', en: 'Read Publication' },

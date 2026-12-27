@@ -1,7 +1,7 @@
-import type { Project } from './types';
+import type { Deck } from './types';
 
-export const slideUrl = (project: Project, page: number) =>
-  `/project_slides/${encodeURIComponent(project.assetKey)}/page_${page}.webp`;
+export const slideUrl = (deck: Deck, page: number) =>
+  `/project_slides/${encodeURIComponent(deck.assetKey)}/page_${page}.webp`;
 
-export const pdfUrl = (project: Project) =>
-  `/${encodeURIComponent('Slaytlar ve açıklamalar')}/${encodeURIComponent(project.assetKey)}.pdf`;
+export const pdfUrl = (deck: Deck) =>
+  `/${encodeURIComponent('Slaytlar ve açıklamalar')}/${encodeURIComponent(deck.assetKey)}.pdf`;
