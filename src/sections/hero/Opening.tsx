@@ -1,7 +1,7 @@
-import { ArrowDown, Globe, Mail } from '../../components/icons';
+import { ArrowDown, GitHub, Globe, Mail } from '../../components/icons';
 import { RichText } from '../../components/RichText';
-import { primaryButton, secondaryButton } from '../../components/ui';
-import { coreStack, profile, stats } from '../../data/profile';
+import { ExternalLink, primaryButton, secondaryButton } from '../../components/ui';
+import { contact, coreStack, profile, stats } from '../../data/profile';
 import { useReducedMotion } from '../../hooks/useMediaQuery';
 import { useLang } from '../../i18n/LangProvider';
 import { ui } from '../../i18n/ui';
@@ -22,7 +22,7 @@ export function Opening() {
       <p className="mx-auto mb-9 max-w-3xl leading-relaxed text-ink-soft md:text-xl lg:text-2xl lg:leading-relaxed">
         <RichText text={t(profile.intro)} />
       </p>
-      <div className="mb-12 flex flex-wrap justify-center gap-4 md:mb-14">
+      <div className="mb-12 flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:mb-14">
         <a href="#projects" className={primaryButton}>
           {t(ui.explore)}
           <ArrowDown />
@@ -31,6 +31,9 @@ export function Opening() {
           <Mail />
           {t(ui.workTogether)}
         </a>
+        <ExternalLink href={contact.github} aria-label="GitHub" title="GitHub" className="btn btn-soft size-11.5">
+          <GitHub />
+        </ExternalLink>
       </div>
       <dl className="flex justify-center gap-8 sm:gap-14 md:gap-20">
         {stats.map((stat) => (
