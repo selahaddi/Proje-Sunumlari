@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="light dark"/>
+<title>Tema A — Editorial Observatory | Selahaddin Serttaş Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F6F3EC;
+    --surface: #FBF9F5;
+    --surface-2: #EFEAE0;
+    --ink: #181614;
+    --muted: #5C564E;
+    --border: rgba(24, 22, 20, 0.12);
+    --border-strong: rgba(24, 22, 20, 0.24);
+    --accent: #9A6F2E;
+    --accent-soft: rgba(154, 111, 46, 0.11);
+    --btn-bg: #181614;
+    --btn-ink: #F6F3EC;
+  }
+  html.dark {
+    color-scheme: dark;
+    --bg: #0D1014;
+    --surface: #13171D;
+    --surface-2: #1A2028;
+    --ink: #F2EFE9;
+    --muted: #9BA2AC;
+    --border: rgba(242, 239, 233, 0.11);
+    --border-strong: rgba(242, 239, 233, 0.24);
+    --accent: #C9A163;
+    --accent-soft: rgba(201, 161, 99, 0.13);
+    --btn-bg: #F2EFE9;
+    --btn-ink: #0D1014;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .serif { font-family: 'Playfair Display', Georgia, serif; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Demo Switcher Bar */
+  .demo-bar {
+    position: sticky; top: 0; z-index: 60;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12px;
+  }
+  .demo-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .demo-pill {
+    padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px;
+    color: var(--muted); transition: all 0.2s; font-weight: 500;
+  }
+  .demo-pill:hover { border-color: var(--ink); color: var(--ink); }
+  .demo-pill.active { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+  .theme-btn {
+    padding: 6px 14px; border: 1px solid var(--border-strong); border-radius: 999px;
+    background: transparent; color: var(--ink); cursor: pointer; font-size: 12px; font-weight: 500;
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  /* Header */
+  .site-nav {
+    border-bottom: 1px solid var(--border);
+    padding: 22px 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .brand { font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; }
+  .nav-links { display: flex; gap: 28px; font-size: 13px; color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    padding: 84px 0 72px;
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 56px; align-items: end;
+  }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 22px; display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+  .hero h1 {
+    font-size: clamp(44px, 6vw, 76px);
+    font-weight: 400; line-height: 1.03; letter-spacing: -0.02em; margin-bottom: 26px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-desc { font-size: 17px; color: var(--muted); max-width: 580px; margin-bottom: 34px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-primary {
+    background: var(--btn-bg); color: var(--btn-ink);
+    padding: 13px 26px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600;
+  }
+  .btn-ghost {
+    border: 1px solid var(--border-strong); color: var(--ink);
+    padding: 13px 26px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500;
+  }
+  .observatory-box {
+    border: 1px solid var(--border); background: var(--surface); padding: 26px;
+  }
+  .obs-meta {
+    display: flex; justify-content: space-between; font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+  }
+  .obs-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    border-top: 1px solid var(--border); margin-top: 18px; padding-top: 16px;
+  }
+  .obs-stats strong { display: block; font-size: 26px; font-weight: 500; line-height: 1; }
+  .obs-stats span { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  /* Section */
+  section.block { padding: 78px 0; border-bottom: 1px solid var(--border); }
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: end; gap: 24px;
+    margin-bottom: 42px; flex-wrap: wrap;
+  }
+  .sec-head h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 400; line-height: 1.08; }
+  .sec-head p { font-size: 14px; color: var(--muted); max-width: 380px; }
+
+  /* Featured Editorial Cards */
+  .featured-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; }
+  .work-card {
+    border-top: 1px solid var(--border-strong); padding-top: 20px;
+    display: flex; flex-direction: column;
+  }
+  .work-top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+  }
+  .work-top .idx { color: var(--accent); font-weight: 500; }
+  .work-img {
+    aspect-ratio: 16/9; border: 1px solid var(--border); overflow: hidden;
+    background: var(--surface-2); margin-bottom: 18px;
+  }
+  .work-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .work-card:hover .work-img img { transform: scale(1.02); }
+  .work-card h3 { font-size: 28px; font-weight: 500; line-height: 1.15; margin-bottom: 10px; }
+  .work-card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tag {
+    font-size: 11px; padding: 3px 10px; border: 1px solid var(--border); color: var(--muted);
+  }
+  .work-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .work-foot a { color: var(--ink); font-weight: 500; }
+  .work-foot a:hover { color: var(--accent); }
+
+  /* Compact Archive Table */
+  .archive-list { border-top: 1px solid var(--border-strong); }
+  .archive-row {
+    display: grid; grid-template-columns: 70px 1.2fr 1.4fr 140px; gap: 16px; align-items: center;
+    padding: 18px 8px; border-bottom: 1px solid var(--border);
+    transition: background-color 0.2s;
+  }
+  .archive-row:hover { background: var(--surface); }
+  .archive-row .name { font-size: 19px; font-weight: 500; }
+  .archive-row .desc { font-size: 13px; color: var(--muted); }
+  .archive-row .cat { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-align: right; }
+
+  footer {
+    padding: 56px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    font-size: 13px; color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .hero, .featured-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .archive-row { grid-template-columns: 1fr; gap: 6px; }
+    .archive-row .cat { text-align: left; }
+  }
+</style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="demo-links">
+      <span class="mono" style="opacity:0.6; margin-right:6px;">TEMA DEMOLARI:</span>
+      <a class="demo-pill active" href="tema-a-editorial.html">Tema A · Editorial Observatory</a>
+      <a class="demo-pill" href="tema-b-bento.html">Tema B · Precision Bento</a>
+      <a class="demo-pill" href="tema-c-rafine.html">Tema C · Mevcut (Rafine)</a>
+      <a class="demo-pill" href="../index.html">← Mevcut Site</a>
+    </div>
+    <button class="theme-btn mono" onclick="document.documentElement.classList.toggle('dark')">Açık / Koyu Mod</button>
+  </div>
+
+  <div class="wrap">
+    <header class="site-nav">
+      <div class="brand">Selahaddin Serttaş</div>
+      <nav class="nav-links">
+        <a href="#featured">Seçili İşler</a>
+        <a href="#archive">Arşiv (11)</a>
+        <a href="#contact">İletişim</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow mono">Yapay Zekâ &amp; Ürün Mühendisi · Astronom</div>
+        <h1 class="serif">Deterministik mühendislik,<br/><em>akıllı ürünler.</em></h1>
+        <p class="hero-desc">
+          Astronomi veri analizi disiplinini yazılım mühendisliğine taşıyorum. Web, Windows masaüstü ve otonom iş akışlarında fikirden canlıya çıkan ürünler kuruyorum.
+        </p>
+        <div class="actions">
+          <a href="#featured" class="btn-primary">Seçili İşleri Gör</a>
+          <a href="mailto:serttas2001@gmail.com" class="btn-ghost">İletişime Geç</a>
+        </div>
+      </div>
+
+      <aside class="observatory-box">
+        <div class="obs-meta mono">
+          <span>TESS · O-C TRANSİT</span>
+          <span>TÜBİTAK 2209-A</span>
+        </div>
+        <svg viewBox="0 0 320 110" style="width:100%; height:auto; display:block;" fill="none">
+          <line x1="0" y1="24" x2="320" y2="24" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 4"/>
+          <line x1="0" y1="84" x2="320" y2="84" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 4"/>
+          <path d="M8 26 C70 25, 110 26, 130 56 C145 86, 175 86, 190 56 C210 26, 250 25, 312 26" stroke="var(--accent)" stroke-width="2"/>
+          <circle cx="160" cy="79" r="4.5" fill="var(--accent)"/>
+          <line x1="160" y1="79" x2="160" y2="104" stroke="var(--accent)" stroke-opacity="0.55" stroke-dasharray="3 3"/>
+        </svg>
+        <div class="obs-stats">
+          <div><strong class="serif">15</strong><span class="mono">Proje</span></div>
+          <div><strong class="serif">4</strong><span class="mono">Sertifika</span></div>
+          <div><strong class="serif">1</strong><span class="mono">TJAA Yayın</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="block" id="featured">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow mono" style="margin-bottom:10px;">01 — Öne Çıkan Ürünler</div>
+          <h2 class="serif">Amiral çalışmalar</h2>
+        </div>
+        <p>En yüksek mühendislik derinliğine sahip 4 proje büyük editoryal kartlarla sunulur; kalan 11 proje aşağıda kompakt arşiv olarak yer alır.</p>
+      </div>
+
+      <div class="featured-grid">
+        <article class="work-card">
+          <div class="work-top mono"><span class="idx">01 / CAD·CAM</span><span>Beta · Canlı Demo</span></div>
+          <div class="work-img"><img src="../project_slides/Tezgahta_Proje_Detayi/page_1.webp" alt="Tezgahta"/></div>
+          <h3 class="serif">Tezgahta — Parametrik Mobilya CAD/CAM &amp; CNC</h3>
+          <p>Doğal Türkçe veya el çiziminden 3B mobilya tasarlayan; 210 şablon, 31 AI aracı ve Rust/WASM çekirdeğiyle 4 CNC biçimi üreten web &amp; Tauri platformu.</p>
+          <div class="tags mono"><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">Rust / WASM</span><span class="tag">Tauri</span></div>
+          <div class="work-foot mono"><a href="https://marangoz-theta.vercel.app" target="_blank">Canlı Demo ↗</a><a href="../Slaytlar%20ve%20a%C3%A7%C4%B1klamalar/Tezgahta_Proje_Detayi.pdf" target="_blank">Sunum PDF</a></div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-top mono"><span class="idx">02 / SHOWROOM</span><span>4 Dil · Canlı</span></div>
+          <div class="work-img"><img src="../project_slides/CarGallery_Proje_Detayi/page_1.webp" alt="AutoRaten"/></div>
+          <h3 class="serif">AutoRaten — Lüks Dijital Otomobil Showroom'u</h3>
+          <p>DE · EN · FR · TR destekli Quiet Luxury Atelier vitrini, 277 karelik scroll video, Sergi/Katalog görünümü, canlı /panel yönetimi ve fotoğraflı PDF teklif.</p>
+          <div class="tags mono"><span class="tag">React 19</span><span class="tag">Supabase</span><span class="tag">Vercel</span><span class="tag">PDFKit</span></div>
+          <div class="work-foot mono"><a href="https://cargalleryprofi.vercel.app" target="_blank">Canlı Demo ↗</a><a href="../Slaytlar%20ve%20a%C3%A7%C4%B1klamalar/CarGallery_Proje_Detayi.pdf" target="_blank">Sunum PDF</a></div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-top mono"><span class="idx">03 / SAAS</span><span>Multi-Tenant</span></div>
+          <div class="work-img"><img src="../project_slides/Davetiye_Proje_Detayi/page_1.webp" alt="Davetiye"/></div>
+          <h3 class="serif">Davetiye — Çok Kiracılı Dijital Davetiye SaaS</h3>
+          <p>Next.js Edge Middleware ve Supabase ile tek kod tabanından 7 tema × 4 paket (28 şablon), canlı LCV, Spotify şarkı isteği ve QR fotoğraf duvarı.</p>
+          <div class="tags mono"><span class="tag">Next.js</span><span class="tag">Edge Middleware</span><span class="tag">PostgreSQL</span></div>
+          <div class="work-foot mono"><span>28 Hazır Şablon</span><a href="../Slaytlar%20ve%20a%C3%A7%C4%B1klamalar/Davetiye_Proje_Detayi.pdf" target="_blank">Sunum PDF</a></div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-top mono"><span class="idx">04 / AI RAG</span><span>Kurumsal Altyapı</span></div>
+          <div class="work-img"><img src="../project_slides/Rag_Python_Proje_Detayi/page_1.webp" alt="Rag Python"/></div>
+          <h3 class="serif">Rag Python — Kurumsal Doküman Arama Altyapısı</h3>
+          <p>Şirket PDF ve kılavuzlarını vektör veritabanına indeksleyip n8n ajanlarıyla kaynak dokümanlara dayalı yapılandırılmış JSON yanıtlar üreten RAG hattı.</p>
+          <div class="tags mono"><span class="tag">Python</span><span class="tag">Vector DB</span><span class="tag">n8n</span><span class="tag">Semantic Search</span></div>
+          <div class="work-foot mono"><span>Modüler RAG</span><a href="../Slaytlar%20ve%20a%C3%A7%C4%B1klamalar/Rag_Python_Proje_Detayi.pdf" target="_blank">Sunum PDF</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="archive">
+      <div class="sec-head" style="margin-bottom:28px;">
+        <div>
+          <div class="eyebrow mono" style="margin-bottom:10px;">02 — Kompakt Arşiv</div>
+          <h2 class="serif">Diğer çalışmalar (11)</h2>
+        </div>
+        <p>Sayfayı yormadan taranabilen indeks görünümü — her satıra tıklayınca mevcut detay modalı açılır.</p>
+      </div>
+
+      <div class="archive-list">
+        <div class="archive-row"><span class="mono" style="color:var(--muted); font-size:12px;">05</span><div class="name serif">FlyStory</div><div class="desc">Go arka yüz + React/Tailwind v4 havacılık keşif ve telemetri platformu</div><div class="cat mono">Full-Stack</div></div>
+        <div class="archive-row"><span class="mono" style="color:var(--muted); font-size:12px;">06</span><div class="name serif">AI Ürün</div><div class="desc">Next.js + Gemini Vision + DALL-E 3 stüdyo reklam görseli üretimi</div><div class="cat mono">Web + AI</div></div>
+        <div class="archive-row"><span class="mono" style="color:var(--muted); font-size:12px;">07</span><div class="name serif">n8n Satış Danışmanı</div><div class="desc">B2B teklif hesaplama, Python PDF ve Telegram takip otomasyonu</div><div class="cat mono">AI &amp; Otomasyon</div></div>
+        <div class="archive-row"><span class="mono" style="color:var(--muted); font-size:12px;">08</span><div class="name serif">n8n Muhasebe (OCR)</div><div class="desc">E-posta faturalarını OCR + LLM ile Google Sheets'e aktarma</div><div class="cat mono">AI &amp; Otomasyon</div></div>
+        <div class="archive-row"><span class="mono" style="color:var(--muted); font-size:12px;">09</span><div class="name serif">OCR Tarayıcı &amp; Piper TTS &amp; 2kyap</div><div class="desc">Çevrimdışı masaüstü Python üretkenlik araçları (+4 proje daha)</div><div class="cat mono">Masaüstü</div></div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div><strong class="serif" style="font-size:20px; color:var(--ink);">Selahaddin Serttaş</strong> · serttas2001@gmail.com</div>
+      <div class="mono" style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase;">Tema A — Editorial Observatory Önizleme</div>
+    </footer>
+  </div>
+</body>
+</html>

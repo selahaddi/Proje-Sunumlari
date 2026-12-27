@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="dark light"/>
+<title>Tema B — Precision Blueprint &amp; Bento | Selahaddin Serttaş Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F8FAFC;
+    --grid: rgba(15, 23, 42, 0.06);
+    --surface: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --ink: #0F172A;
+    --muted: #475569;
+    --border: rgba(15, 23, 42, 0.11);
+    --accent: #0E7490;
+    --accent-soft: rgba(14, 116, 144, 0.1);
+    --green: #15803D;
+  }
+  html.dark {
+    color-scheme: dark;
+    --bg: #090C10;
+    --grid: rgba(148, 163, 184, 0.08);
+    --surface: #11161D;
+    --surface-2: #171E27;
+    --ink: #F1F5F9;
+    --muted: #94A3B8;
+    --border: rgba(148, 163, 184, 0.16);
+    --accent: #38BDF8;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --green: #4ADE80;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  a { color: inherit; text-decoration: none; }
+
+  .demo-bar {
+    position: sticky; top: 0; z-index: 60;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12px;
+  }
+  .demo-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .demo-pill {
+    padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px;
+    color: var(--muted); font-weight: 500; transition: all 0.2s;
+  }
+  .demo-pill:hover { border-color: var(--accent); color: var(--ink); }
+  .demo-pill.active { background: var(--accent); color: #090C10; border-color: var(--accent); font-weight: 600; }
+  .theme-btn {
+    padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface-2); color: var(--ink); cursor: pointer; font-size: 12px;
+  }
+
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 24px 72px; }
+
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px; border: 1px solid var(--border); border-radius: 14px;
+    background: var(--surface); margin-bottom: 20px;
+  }
+  .status-dot {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);
+  }
+  .status-dot::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+  }
+
+  /* BENTO GRID */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+  .tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .tile:hover { border-color: var(--accent); }
+  .span-8 { grid-column: span 8; }
+  .span-7 { grid-column: span 7; }
+  .span-6 { grid-column: span 6; }
+  .span-5 { grid-column: span 5; }
+  .span-4 { grid-column: span 4; }
+  .span-12 { grid-column: span 12; }
+
+  .label {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 14px; font-weight: 600;
+  }
+  .hero-tile h1 {
+    font-size: clamp(34px, 4.4vw, 54px);
+    line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 16px;
+  }
+  .hero-tile p { font-size: 16px; color: var(--muted); max-width: 600px; margin-bottom: 24px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+  .btn-accent {
+    background: var(--accent); color: #090C10; font-weight: 600;
+    padding: 11px 20px; border-radius: 10px; font-size: 13px;
+  }
+  .btn-outline {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+    padding: 11px 20px; border-radius: 10px; font-size: 13px; font-weight: 500;
+  }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .kpi-mini {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+  }
+  .kpi-mini strong { display: block; font-size: 24px; line-height: 1; }
+  .kpi-mini span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .shot {
+    aspect-ratio: 16/9; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--surface-2); margin-bottom: 16px;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile h2 { font-size: 23px; line-height: 1.2; margin-bottom: 8px; letter-spacing: -0.015em; }
+  .tile p.desc { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .chip {
+    font-size: 11px; padding: 4px 9px; border-radius: 6px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+  }
+  .tile-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px;
+  }
+  .tile-foot a { color: var(--accent); font-weight: 600; }
+
+  .compact-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px;
+  }
+  .mini-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+  }
+  .mini-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+  .mini-card span { font-size: 12px; color: var(--muted); display: block; }
+
+  @media (max-width: 960px) {
+    .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; }
+    .compact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="demo-links">
+      <span class="mono" style="opacity:0.6; margin-right:6px;">TEMA DEMOLARI:</span>
+      <a class="demo-pill" href="tema-a-editorial.html">Tema A · Editorial Observatory</a>
+      <a class="demo-pill active" href="tema-b-bento.html">Tema B · Precision Bento</a>
+      <a class="demo-pill" href="tema-c-rafine.html">Tema C · Mevcut (Rafine)</a>
+      <a class="demo-pill" href="../index.html">← Mevcut Site</a>
+    </div>
+    <button class="theme-btn mono" onclick="document.documentElement.classList.toggle('dark')">Açık / Koyu Mod</button>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="display" style="font-weight:700; letter-spacing:-0.02em;">SELAHADDİN SERTTAŞ <span class="mono" style="font-size:12px; color:var(--accent); font-weight:500;">/ engineer</span></div>
+      <div class="status-dot mono">İş birliklerine açık · Türkiye</div>
+    </header>
+
+    <main class="bento">
+      <!-- HERO BENTO TILE -->
+      <div class="tile span-8 hero-tile">
+        <div class="label mono">// 00 · AI &amp; PRODUCT ENGINEER · ASTRONOMER</div>
+        <h1 class="display">Deterministik çekirdekler ve yapay zekâ ürünleri inşa ediyorum.</h1>
+        <p>TypeScript, React, Python ve Rust/WASM ile fikirden canlıya çıkan web, masaüstü ve otonom iş akışı sistemleri.</p>
+        <div class="btn-row">
+          <a href="#work" class="btn-accent">15 Projeyi İncele ↓</a>
+          <a href="mailto:serttas2001@gmail.com" class="btn-outline">serttas2001@gmail.com</a>
+        </div>
+      </div>
+
+      <!-- METRICS + LIGHT CURVE BENTO TILE -->
+      <div class="tile span-4">
+        <div class="label mono">// TELEMETRY · TÜBİTAK 2209-A</div>
+        <svg viewBox="0 0 300 105" style="width:100%; height:auto; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:8px;" fill="none">
+          <path d="M10 22 L105 22 C122 22, 134 80, 150 80 C166 80, 178 22, 195 22 L290 22" stroke="var(--accent)" stroke-width="2.2"/>
+          <circle cx="150" cy="80" r="4" fill="#F43F5E"/>
+        </svg>
+        <div class="kpi-row">
+          <div class="kpi-mini"><strong class="display">15</strong><span class="mono">Proje</span></div>
+          <div class="kpi-mini"><strong class="display">692+</strong><span class="mono">Test</span></div>
+          <div class="kpi-mini"><strong class="display">1</strong><span class="mono">Yayın</span></div>
+        </div>
+      </div>
+
+      <!-- FLAGSHIP 1: WIDE BENTO -->
+      <article class="tile span-7" id="work">
+        <div class="label mono">// 01 · AMİRAL ÜRÜN · CAD/CAM &amp; CNC</div>
+        <div class="shot"><img src="../project_slides/Tezgahta_Proje_Detayi/page_1.webp" alt="Tezgahta"/></div>
+        <h2 class="display">Tezgahta — Parametrik Mobilya CAD/CAM Platformu</h2>
+        <p class="desc">210 hazır şablon, 31 AI aracı ve Rust/WASM <code>cnc-core</code> motoruyla 3B tasarımdan 4 endüstriyel CNC dosya biçimine (.nc, .dxf, .mpr, .cix). Web &amp; Windows Tauri.</p>
+        <div class="chips mono"><span class="chip">TypeScript</span><span class="chip">Three.js</span><span class="chip">Rust / WASM</span><span class="chip">Tauri</span><span class="chip">24.956 CNC</span></div>
+        <div class="tile-foot mono">
+          <span>Beta · 692+8 Test</span>
+          <a href="https://marangoz-theta.vercel.app" target="_blank">Canlı Demo ↗</a>
+        </div>
+      </article>
+
+      <!-- FLAGSHIP 2 -->
+      <article class="tile span-5">
+        <div class="label mono">// 02 · DIGITAL SHOWROOM · 4 DİL</div>
+        <div class="shot"><img src="../project_slides/CarGallery_Proje_Detayi/page_1.webp" alt="AutoRaten"/></div>
+        <h2 class="display">AutoRaten — Lüks Araç Showroom &amp; Finansman</h2>
+        <p class="desc">DE · EN · FR · TR destekli Quiet Luxury Atelier arayüzü, 277 kare scroll video, Sergi/Katalog görünümü, canlı /panel yönetimi ve fotoğraflı PDF teklif.</p>
+        <div class="chips mono"><span class="chip">React 19</span><span class="chip">Supabase</span><span class="chip">Vercel</span><span class="chip">Web Audio</span></div>
+        <div class="tile-foot mono">
+          <span>Güncellendi · Canlı</span>
+          <a href="https://cargalleryprofi.vercel.app" target="_blank">Canlı Demo ↗</a>
+        </div>
+      </article>
+
+      <!-- FLAGSHIP 3 & 4 -->
+      <article class="tile span-6">
+        <div class="label mono">// 03 · MULTI-TENANT SAAS</div>
+        <div class="shot"><img src="../project_slides/Davetiye_Proje_Detayi/page_1.webp" alt="Davetiye"/></div>
+        <h2 class="display">Davetiye — Çok Kiracılı Dijital Davetiye</h2>
+        <p class="desc">Next.js Edge Middleware + Supabase ile tek altyapıdan 7 tema × 4 paket (28 şablon), canlı LCV, Spotify ve QR fotoğraf duvarı.</p>
+        <div class="chips mono"><span class="chip">Next.js</span><span class="chip">Edge Middleware</span><span class="chip">Supabase</span></div>
+      </article>
+
+      <article class="tile span-6">
+        <div class="label mono">// 04 · ENTERPRISE AI</div>
+        <div class="shot"><img src="../project_slides/Rag_Python_Proje_Detayi/page_1.webp" alt="Rag Python"/></div>
+        <h2 class="display">Rag Python — Kurumsal Doküman Arama</h2>
+        <p class="desc">Şirket PDF ve kılavuzlarını vektör veritabanına indeksleyip n8n ajanlarıyla kaynak dokümanlara dayalı JSON yanıtlar üreten RAG altyapısı.</p>
+        <div class="chips mono"><span class="chip">Python</span><span class="chip">Vector DB</span><span class="chip">n8n</span></div>
+      </article>
+
+      <!-- COMPACT ARCHIVE BENTO -->
+      <div class="tile span-12">
+        <div class="label mono">// 05 · DİĞER 11 PROJE (KOMPAKT ARŞİV — FİLTRELENEBİLİR)</div>
+        <div class="compact-grid">
+          <div class="mini-card"><strong>FlyStory</strong><span>Go + React havacılık keşif &amp; telemetri</span></div>
+          <div class="mini-card"><strong>AI Ürün</strong><span>Next.js + Gemini + DALL-E 3 reklam stüdyosu</span></div>
+          <div class="mini-card"><strong>n8n Satış Danışmanı</strong><span>B2B PDF teklif + Telegram takip otomasyonu</span></div>
+          <div class="mini-card"><strong>n8n Muhasebe &amp; Stok</strong><span>OCR fatura aktarımı &amp; perakende sipariş önerisi</span></div>
+          <div class="mini-card"><strong>OCR Tarayıcı &amp; Piper TTS</strong><span>Çevrimdışı Python el yazısı &amp; seslendirme</span></div>
+          <div class="mini-card"><strong>2kyap &amp; Şablon Botu</strong><span>RealESRGAN büyütme &amp; Playwright yayın otomasyonu</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

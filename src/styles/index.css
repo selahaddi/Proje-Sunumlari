@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Optik Tezgâh: soğuk cam zemin, petrol vurgu, çok az pirinç. */
+:root {
+  color-scheme: light;
+  --bench: #e6ecee;
+  --panel: #f3f6f7;
+  --ink: #10242b;
+  --ink-soft: #465a61;
+  --line: #c3cfd3;
+  --petrol: #1c6e8c;
+  --on-petrol: #ffffff;
+  --brass: #7d6335;
+}
+
+.dark {
+  color-scheme: dark;
+  --bench: #0b1518;
+  --panel: #122024;
+  --ink: #e6eef0;
+  --ink-soft: #9db0b6;
+  --line: #28393f;
+  --petrol: #57b6d6;
+  --on-petrol: #06212b;
+  --brass: #cdaf78;
+}
+
+@theme inline {
+  --color-bench: var(--bench);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-petrol: var(--petrol);
+  --color-on-petrol: var(--on-petrol);
+  --color-brass: var(--brass);
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-bench text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--petrol);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}

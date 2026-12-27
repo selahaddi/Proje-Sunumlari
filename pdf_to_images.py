@@ -4,13 +4,13 @@ import fitz  # PyMuPDF
 from PIL import Image
 import io
 
-os.makedirs('project_slides', exist_ok=True)
+os.makedirs('public/project_slides', exist_ok=True)
 
 pdf_files = glob.glob('*_Proje_Detayi.pdf')
 
 for pdf_path in pdf_files:
     project_name = pdf_path.replace('.pdf', '')
-    project_dir = os.path.join('project_slides', project_name)
+    project_dir = os.path.join('public', 'project_slides', project_name)
     os.makedirs(project_dir, exist_ok=True)
     
     print(f"Processing {pdf_path}...")
